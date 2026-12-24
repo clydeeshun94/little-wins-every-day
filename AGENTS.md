@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game architecture
+- The game is built on three.js with the `3d-game` skill. Before any change to the game, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.
+- Keep simulation and city placement in plain TypeScript under src/game/sim, with one engine frame loop drawing it. Why: movement and collision rules stay independently testable.
+- Retain the uploaded procedural figure definitions and the warm, ink-inspired city aesthetic. Why: the supplied model code is the starting point for this self-contained experience.
